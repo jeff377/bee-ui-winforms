@@ -45,10 +45,10 @@ namespace Bee.UI.WinForms
         /// <param name="context">提供元件的內容資訊，例如其容器和屬性描述項。</param>
         /// <param name="provider">定義機制來擷取服務物件，也就是為其他物件提供自訂支援的物件。</param>
         /// <param name="value">編輯的物件。</param>
-        public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+        public override object? EditValue(ITypeDescriptorContext? context, IServiceProvider? provider, object? value)
         {
             _provider = provider;
-            return base.EditValue(context, provider, value);
+            return base.EditValue(context, provider!, value);
         }
 
         /// <summary>
@@ -56,13 +56,13 @@ namespace Bee.UI.WinForms
         /// </summary>
         /// <param name="editValue">編輯值。</param>
         /// <param name="value">陣列。</param>
-        protected override object SetItems(object editValue, object[] value)
+        protected override object? SetItems(object? editValue, object[]? value)
         {
-            if (_provider is ICollectionEditorNotify notify)
+            if (_provider is ICollectionEditorNotify notify && editValue != null)
             {
                 notify.OnCollectionEditValueChanged(editValue);
             }
-            return base.SetItems(editValue, value);
+            return base.SetItems(editValue, value!);
         }
     }
 }
