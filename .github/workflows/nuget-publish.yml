@@ -52,6 +52,8 @@ jobs:
   release:
     needs: publish  # 確保 NuGet 發佈成功後才建立 GitHub Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Extract version from tag
