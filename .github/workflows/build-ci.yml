@@ -1,0 +1,41 @@
+name: Build CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - '*.slnx'
+      - 'Directory.Build.props'
+      - '.github/workflows/build-ci.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - '*.slnx'
+      - 'Directory.Build.props'
+      - '.github/workflows/build-ci.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Restore dependencies
+      run: dotnet restore Bee.UI.WinForms.slnx
+
+    - name: Build
+      run: dotnet build src/Bee.UI.WinForms/Bee.UI.WinForms.csproj --configuration Release --no-restore
+
+    - name: Pack NuGet package (驗證用，不推送)
+      run: dotnet pack src/Bee.UI.WinForms/Bee.UI.WinForms.csproj --configuration Release --output ./nupkgs --no-build
